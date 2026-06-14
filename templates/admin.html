@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Admin Console</h2>
+  <h3>Users</h3>
+  <ul>
+    {% for u in users %}
+      <li>
+        {{ u.id }} - {{ u.username }} ({{ u.email }}) - {{ u.role }}
+        <form method="post" action="{{ url_for('change_role', user_id=u.id) }}" style="display:inline">
+          <select name="role">
+            <option value="user" {% if u.role=='user' %}selected{% endif %}>user</option>
+            <option value="admin" {% if u.role=='admin' %}selected{% endif %}>admin</option>
+          </select>
+          <button type="submit">Change</button>
+        </form>
+        <form method="post" action="{{ url_for('delete_user', user_id=u.id) }}" style="display:inline">
+          <button type="submit">Delete</button>
+        </form>
+      </li>
+    {% endfor %}
+  </ul>
+  <h3>Files</h3>
+  <table>
+    <thead><tr><th>ID</th><th>Name</th><th>Owner</th><th>Shared</th><th>Uploaded</th></tr></thead>
+    <tbody>
+      {% for f in files %}
+        <tr>
+          <td>{{ f.id }}</td>
+          <td>{{ f.filename }}</td>
+          <td>{{ f.owner.username if f.owner else f.owner_id }}</td>
+          <td>{{ 'Yes' if f.shared else 'No' }} {% if f.shared and f.share_token %}- <a href="{{ url_for('public_download', token=f.share_token) }}">link</a>{% endif %}</td>
+          <td>{{ f.uploaded_at }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

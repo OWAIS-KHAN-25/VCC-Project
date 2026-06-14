@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Welcome to VCC Cloud Storage</h1>
+  <h2>
+  <p>A lightweight cloud-like file storage running on your Ubuntu VM.</p>
+  <p><a href="{{ url_for('signup') }}">Create an account</a> or <a href="{{ url_for('login') }}">login</a>.</p>
+
+  <p>Instructor: Maryam Sheikh</p>
+
+  <h3>Group Members</h3>
+  <ul>
+    <li>Hafiz Syed Safwan Ali</li>
+    <li>Muhammad Owais Hasan Khan</li>
+    <li>Syed Waqas Ahmed</li>
+  </ul>
+
+{% endblock %}
